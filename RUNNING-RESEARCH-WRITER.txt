@@ -1,0 +1,37 @@
+FIELDNOTES RESEARCH WRITER — LOCAL API
+
+Requirements
+- Python 3.9 or newer
+- No packages to install
+
+Start
+1. Open PowerShell in this folder.
+2. Run: python server.py
+3. Open http://127.0.0.1:8000 in your browser.
+4. Add research details and choose “Build my first draft”.
+
+API routes
+- GET  /api/health  Returns the local service status.
+- POST /api/draft   Builds a cited text draft from JSON input.
+
+Example request body for POST /api/draft
+{
+  "title": "Sleep and student learning",
+  "question": "How does sleep duration relate to learning outcomes?",
+  "kind": "Research paper",
+  "citation_style": "APA 7",
+  "results": "Students in the intervention group recalled more items.",
+  "papers": [
+    {
+      "title": "Example study title",
+      "authors": "Lee, M. & Patel, R.",
+      "year": "2024",
+      "journal": "Journal of Example Research",
+      "finding": "The study found an association between sleep and recall."
+    }
+  ]
+}
+
+The API uses the paper details and summaries you provide. It does not fetch or
+read full papers, verify references, or call an AI service. Review the generated
+claims and citation details against the original sources before using the text.
